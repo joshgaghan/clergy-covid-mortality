@@ -1450,3 +1450,88 @@ are flagged for the author's edit in the documents.
   CITATION.cff now carries the concept DOI, which always resolves to the
   latest archived version; the revision-v1 release mints a new version DOI
   under it.
+
+## 2026-11-30 — statistical-editor round (branch stat-editor from revision-v1; context REVISION_STAT_EDITOR)
+
+Seven comments from JAMA Network Open's statistical editor; the five
+computational ones executed as Jobs 1-5 (scripts 13-16; revision due
+2026-12-14). Method choices, each per the memo unless noted:
+
+- **Schema**: numbers.csv gains a `superseded_by` column. An old row whose
+  interval is superseded keeps every existing field (value, lower, upper, n,
+  note, context byte-for-byte) and points to its REVISION_STAT_EDITOR
+  successor; the new row carries the same point estimate (guarded at the
+  stored rounding) with the survey-aware interval. 13_survey_ci.R re-marks
+  idempotently after any rerun of 03-12 (an append_numbers replacement
+  clears the mark on a replaced row).
+- **Job 1 (ACS sampling uncertainty)**: v_acs by successive difference
+  replication over the 80 PWGTP replicate weights — (4/80) x sum of squared
+  log-scale deviations, the eMethods 4 formula — with the stratum
+  denominators AND the within-age sex/race standardization weights
+  recomputed per replicate (harm_weights on the replicate panel), and each
+  log rate ratio computed directly per replicate so the covariance between
+  groups and shared weights is captured. Replicate rates come from the
+  UNCHANGED harm_asr/harm_asr_bands with the panel's pop column swapped.
+  The 2020 denominator stays the mean of the 2019 and 2021 ACS; replicate r
+  of 2020 is the mean of the two years' replicate r (independent samples).
+  The 2020 1-year PUMS file itself is used nowhere: its weights are
+  experimental. Combination by MOVER (Zou & Donner 2008) with the memo's
+  literal 1.96; each new interval reduces exactly to the current one at
+  v_acs = 0. Delta-method check computed throughout; the max MOVER-delta gap on
+  any rate ratio is under 1e-5 (Jobs 1 and 2) — far under the 0.01 stop
+  rule, as expected: a rate ratio's current interval is already normal on
+  the log scale, so the two constructions nearly coincide and the check
+  bites only where the gamma rate intervals are asymmetric.
+- **Job 1 scope**: every ACS-denominator rate and rate ratio in the
+  manuscript, Table 1, or the supplement (located from the final audit
+  maps), plus the four HARM_MAP ratios not printed (diabetes underlying and
+  mention ratios, obesity-anywhere), computed for completeness and marked.
+  PMRs have no ACS denominator and are untouched; Figures 1-2 confirmed
+  unchanged (PMR inputs byte-identical to revision-v1).
+- **Job 1 flags (intervals that cross 1 once ACS variance is added)**:
+  ages 25-44 COVID rate ratio 1.36, 1.01-1.83 -> 1.00-1.84 (lower limit
+  0.9982, formally includes 1 — the memo anticipated this one); and the
+  2020-2021 all-cause rate ratio 0.9111, 0.8866-0.9362 -> 0.8231-1.0085
+  (v_acs is 93% of its log-scale variance: with 11,119 clergy deaths the
+  death-count variance is tiny, so the clergy ACS denominator dominates).
+  No other estimate changed sides of 1.
+- **Job 2 (ages 25-59 / 25-64 rate ratios)**: harm_asr restricted at the
+  5-year-age level (harm_asr_age5, mirroring harm_asr; the 2000 standard
+  age weights renormalize over the restricted range through the machinery's
+  existing renormalize-over-cells-present step). COVID-19 RRs are HIGHER at
+  working ages than over 25-74 (2020-2021: 2.48 at 25-59, 2.54 at 25-64,
+  both holding with ACS-widened intervals), all-cause at or below 1 — the
+  former-worker denominator concern does not generate the excess.
+- **Job 3 (misclassification)**: grid (p x k) with CI endpoints carried
+  through; k = 1.58 guarded as the highest other-occupation benchmark PMR
+  (occ 8730, 1.5811). Expected-scale vs decedent-scale p: 20% of decedents
+  = p 0.2000 (case A, by construction), 0.1803 (case B, all-coded
+  distribution), 0.1827 (case C, CSS excl. clergy). Direct simulations at
+  k = 1 through pmr_core track the formula to <= 0.014. In the reverse
+  simulations the misclassified are removed from clergy cells and not
+  returned to their unknown true occupations (the forward simulation of 06
+  made the same displacement choice; the reference pool is >200x clergy).
+  Case C has 5.7% of the misclassified mass in strata with fewer recorded
+  clergy decedents than the case's distribution implies (clipped at zero
+  and reported); case B 1.9%.
+- **Job 4 (geography)**: stated, not computed — the public-use mortality
+  micro files as held contain no geographic unit below the nation (NCHS
+  removed state/county from public-use mortality microdata; the files carry
+  a residence-status flag only). The 1.00 ratio is the composition-only
+  bound at CENSUS REGION (ACS clergy vs other-employed person-year shares
+  over the 4 regions x WONDER region-level COVID-19 death shares,
+  2020-2021, SDR CI; the 1.08 variant stratifies region x age10 x sex). No
+  unit finer than region exists for occupation-specific decedents in any
+  public source — WONDER has geography without occupation, the micro files
+  occupation without geography — so a within-region decedent-level
+  comparison is not possible and the manuscript states the limit. A
+  state-level version of the same composition-only bound would need a new
+  WONDER state extract (web UI; the API refuses state grouping) and remains
+  composition-only; flagged as an author decision, not executed.
+- **Job 5 (exhibits)**: results/table1_v2.md (manuscript labels, MOVER
+  intervals, points unchanged) beside the untouched revision-v1
+  table1_OI.md; results/etable3_v2.md replaces eTable 3 (grid + required-k
+  column); eTables 1-2 and Figures 1-2 are PMR-only and unchanged. The
+  final-audit maps gain a supersession table (archival repository,
+  output/revision/number_audit_superseded.csv) pointing every superseded
+  printed interval to its new row and value.
