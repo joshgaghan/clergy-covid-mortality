@@ -110,3 +110,15 @@ Figure 2 display set was computed on the same strata.
 02_analysis.R's letter verification inside the run: 108/108 PASS. Table 1
 regenerates with the manuscript's obesity row labels ("COVID-19
 certificates" / "other certificates"), values unchanged.
+
+## revision-v2 (statistical-editor round), 2026-12-08
+
+- Working-tree verify.R: all 335 committed statistics reproduce (<= 1e-8),
+  Figure 2 same-strata identities hold.
+- Fresh-clone test (clone of the merged `revision` branch, full chain
+  01_data.R then verify.R, data downloaded from CDC/Census with SHA-256
+  checks): all 335 committed statistics reproduce (<= 1e-8); exit 0.
+- Figures 1-2 byte-identical to revision-v1 (PMR-only; figure inputs
+  guarded by 16_exhibits_se.R).
+- Exhibits regenerated with the revision-2 document labels; values
+  unchanged.
