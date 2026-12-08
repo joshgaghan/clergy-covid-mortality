@@ -7,7 +7,11 @@ paper:
 - `submission-v1` — the originally submitted Research Letter (108
   statistics, scripts 01-02);
 - `revision-v1` — the revised manuscript (Original Investigation) and its
-  supplement (235 statistics, scripts 01-12), the state of this branch.
+  supplement (235 statistics, scripts 01-12);
+- `revision-v2` — the statistical-editor round (335 statistics, scripts
+  01-16: survey-aware intervals, age-restricted rate ratios, the
+  misclassification grid), the state of this branch. Point estimates are
+  unchanged from revision-v1.
 
 The archival record is the full pipeline repository, from which all
 analysis code here is extracted verbatim; CHANGES.md lists what changed
@@ -39,13 +43,18 @@ Rscript 09_rates.R             # harmonized rate ratios
 Rscript 10_exhibits.R          # Table 1 + eTables 1-3, guarded
 Rscript 11_figures.R           # Figures 1 and 2
 Rscript 12_coauthor.R          # pre-submission coauthor checks (archival)
-Rscript verify.R               # reruns 02-12 and checks every committed
+Rscript 13_survey_ci.R         # ACS replicate-weight (SDR) variance,
+                               # MOVER intervals; ~8 min (81 weight sets)
+Rscript 14_age_restricted.R    # rate ratios at ages 25-59 / 25-64
+Rscript 15_misclass.R          # misclassification grid (eTable 3) + cases
+Rscript 16_exhibits_se.R       # Table 1 / eTable 3 exhibits, figure guard
+Rscript verify.R               # reruns 02-16 and checks every committed
                                # numbers.csv row to 1e-8 plus the Figure 2
                                # same-strata identities; ~2 min for the
                                # whole chain (ACCEPTANCE.md)
 ```
 
-Scripts 03-12 are one-per-analysis-family and idempotent: each replaces its
+Scripts 03-16 are one-per-analysis-family and idempotent: each replaces its
 own rows of `numbers.csv` (context-tagged) and can be rerun alone. Disk:
 ~5 GB in `data/` (plus ~1 GB of cached panels), peaking near 8 GB during
 parsing; measured on Apple silicon.

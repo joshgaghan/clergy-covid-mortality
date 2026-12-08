@@ -1,10 +1,11 @@
-# Table 1 (statistical-editor round): harmonized rates with ACS sampling uncertainty
+# Table 1. Standardized Mortality Rates and Rate Ratios Among US Clergy vs Adults in Other Occupations Aged 25-74 Years, United States, 2020-2024
 
-Intervals combine the death-count interval with ACS replicate-weight (SDR)
-variance by MOVER; point estimates unchanged from revision-v1.
+95% CIs by the Fay-Feuer method, widened for sampling variance in the
+survey denominators (MOVER combination with ACS replicate-weight SDR
+variance); point estimates unchanged from revision-v1.
 Counts are the race-known clergy deaths entering the rates.
 
-| Cause of death | Clergy deaths | Clergy rate (95% CI) | Other employed rate (95% CI) | Rate ratio (95% CI) |
+| Cause | Clergy deaths, No. | Clergy rate per 100,000 (95% CI) | Other occupations, rate per 100,000 (95% CI) | Rate ratio (95% CI) |
 |---|---|---|---|---|
 | All causes | 23220 | 564.62 (544.73-585.44) | 737.20 (735.35-739.05) | 0.77 (0.74-0.79) |
 | Drug poisoning | 176 | 5.77 (4.73-7.68) | 40.85 (40.70-40.99) | 0.14 (0.12-0.17) |

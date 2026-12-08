@@ -42,13 +42,15 @@ for (i in seq_len(nrow(ROWS))) {
     ro$point, ro$new_lower, ro$new_upper,
     rr$point, rr$new_lower, rr$new_upper))
 }
-md <- c("# Table 1 (statistical-editor round): harmonized rates with ACS sampling uncertainty",
+md <- c(paste("# Table 1. Standardized Mortality Rates and Rate Ratios Among US Clergy",
+    "vs Adults in Other Occupations Aged 25-74 Years, United States, 2020-2024"),
   "",
-  "Intervals combine the death-count interval with ACS replicate-weight (SDR)",
-  "variance by MOVER; point estimates unchanged from revision-v1.",
+  "95% CIs by the Fay-Feuer method, widened for sampling variance in the",
+  "survey denominators (MOVER combination with ACS replicate-weight SDR",
+  "variance); point estimates unchanged from revision-v1.",
   "Counts are the race-known clergy deaths entering the rates.",
   "",
-  "| Cause of death | Clergy deaths | Clergy rate (95% CI) | Other employed rate (95% CI) | Rate ratio (95% CI) |",
+  "| Cause | Clergy deaths, No. | Clergy rate per 100,000 (95% CI) | Other occupations, rate per 100,000 (95% CI) | Rate ratio (95% CI) |",
   "|---|---|---|---|---|",
   lines)
 writeLines(md, "results/table1_v2.md")

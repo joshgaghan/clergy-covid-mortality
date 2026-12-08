@@ -1535,3 +1535,35 @@ computational ones executed as Jobs 1-5 (scripts 13-16; revision due
   final-audit maps gain a supersession table (archival repository,
   output/revision/number_audit_superseded.csv) pointing every superseded
   printed interval to its new row and value.
+
+## 2026-12-08 - statistical-editor round, release audit (revision-v2)
+
+- **A5 diagnostic, rr_noncovid_2022 (eMethods 11)**: the wide survey-aware
+  interval (1.00; 95% CI, 0.38-2.67; v_acs 0.242, 97% of log-scale
+  variance) is clergy-side: v_sdr(log clergy rate) = 0.2416 vs 3.8e-6 for
+  the comparison group, and 95.4x the 2023 value (0.0025). The driver is a
+  single 2022 clergy denominator cell - women 50-54, non-Hispanic Black -
+  with a full-sample ACS weight of 43 person-years carrying 11 non-COVID
+  deaths (the small-cell caveat already noted in 09_rates.R). Replicate 77
+  cuts the cell's weight to 10, lifting the cell's rate term from 164 to
+  707 per 100,000 and the clergy 2022 non-COVID rate from 709 to 1,355; no
+  single replicate dominates (max contribution 8.6% of v_acs) - many
+  replicates perturb the same tiny cell, which is how SDR expresses that
+  cell's sampling noise. Effect on printed pooled 2022-2024 estimates:
+  negligible (their v_acs is 0.0005-0.0008 and replicate 77 contributes
+  ~1%); the cell is diluted by the 2023-2024 denominators. No estimate
+  changed; the interval is a faithful description of a denominator the
+  survey measures poorly in that single year.
+- **Exhibit labels**: table1_v2.md and etable3_v2.md regenerated with the
+  revision-2 document labels (Table 1 title "...vs Adults in Other
+  Occupations...", fourth column "Other occupations, rate per 100,000",
+  footnote states the survey-sampling widening; eTable 3 required-k column
+  at 1 decimal). Values unchanged.
+- **MOVER vs delta at 5 decimals**: of the 82 rate-ratio limits, 20 differ
+  in the 5th decimal after half-up rounding (max absolute gap 9.8e-6); all
+  82 agree within 0.00001. For rates the two constructions differ
+  materially (up to 1.8 per 100,000), as expected: the printed rate
+  intervals keep the Fay-Feuer asymmetry, the delta check is symmetric on
+  the log scale. Reported to the author for the response-letter wording
+  ("gave the same intervals to 5 decimal places" holds for neither set
+  verbatim; "agreed to within 0.00001" holds for the rate ratios).

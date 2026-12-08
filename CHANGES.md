@@ -1,3 +1,42 @@
+# Changes from `revision-v1` to `revision-v2` (statistical-editor round)
+
+`revision-v2` adds the statistical editor's requested analyses (scripts
+13-16 and stat_editor_lib.R) on top of `revision-v1`. No point estimate
+changed; every revision-v1 value still reproduces.
+
+1. **Survey-aware intervals.** Every rate and rate-ratio interval that uses
+   an ACS denominator now folds in ACS sampling variance: the 80 successive
+   difference replication (SDR) weight sets are run through the full
+   estimation path (standardization weights recomputed per replicate), the
+   log-scale SDR variance is combined with the existing death-count
+   interval by MOVER (Zou & Donner 2008), and the 57 new rows carry the
+   REVISION_STAT_EDITOR tag while the superseded rows gain a
+   `superseded_by` column (13_survey_ci.R). Two intervals that had
+   excluded 1 now include it: the COVID-19 rate ratio at ages 25-44
+   (1.36; 95% CI, 1.00-1.84) and the all-cause rate ratio for 2020-2021
+   (0.91; 95% CI, 0.82-1.01). A delta-method check agrees with MOVER
+   within 0.00001 on every rate-ratio limit.
+
+2. **Age-restricted rate ratios.** Standardized rate ratios recomputed at
+   ages 25-59 and 25-64 (standard weights renormalized over each range),
+   for COVID-19 and all causes, in 2020-2021, 2022-2024, and 2020-2024
+   (14_age_restricted.R). The 2020-2021 COVID-19 ratios are larger than
+   the 25-74 estimate (2.48 and 2.54 vs 2.05), addressing the
+   former-worker (retired-denominator) concern.
+
+3. **Misclassification grid.** eTable 3 replaced by a two-parameter grid:
+   p (share of expected COVID-19 deaths contributed by misclassified
+   decedents) x k (their COVID-19 PMR), with CI endpoints carried through
+   and the required-k-at-the-null column; plus the two-definitions check
+   (20% of decedents correspond to p = 0.180-0.183 of expected deaths
+   under reference distributions; direct simulation gives 2.14-2.15 vs
+   2.18 from the formula at k = 1) (15_misclass.R).
+
+4. **Exhibits.** results/table1_v2.md and results/etable3_v2.md carry the
+   revision-2 document labels and the MOVER intervals (16_exhibits_se.R);
+   table1_OI.md and the revision-v1 rows are untouched. Figures 1-2 are
+   PMR-only and byte-identical to revision-v1.
+
 # Changes from `submission-v1` to the revision
 
 `submission-v1` reproduces the Research Letter as submitted. This branch

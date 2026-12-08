@@ -6,8 +6,8 @@ authors:
     given-names: Josh
   - family-names: Eagle
     given-names: David E.
-version: revision-v1
-date-released: "2026-11-18"
+version: revision-v2
+date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/joshgaghan/clergy-covid-mortality"
 doi: "10.5281/zenodo.22773727"

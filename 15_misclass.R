@@ -65,7 +65,7 @@ et3 <- c("# eTable 3 (replacement): implied COVID-19 PMR among true clergy",
           cl$pmr, cl$lo, cl$hi), "",
   "| p | k = 0.75 | k = 1.00 | k = 1.25 | k = 1.50 | k = 1.58 (max observed) | k needed for true clergy at the null |",
   "|---|---|---|---|---|---|---|",
-  vapply(PS, function(p) sprintf("| %.2f | %s | %s | %s | %s | %s | %.2f |",
+  vapply(PS, function(p) sprintf("| %.2f | %s | %s | %s | %s | %s | %.1f |",
     p, cell(p, 0.75), cell(p, 1.00), cell(p, 1.25), cell(p, 1.50),
     cell(p, k_max), required_k$required_k[abs(required_k$p - p) < 1e-9]), ""))
 writeLines(et3, "results/etable3_v2.md")
